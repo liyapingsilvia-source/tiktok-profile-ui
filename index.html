@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok Profile – Coldplay</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'TikTok Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+  background: #e8e8e8;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px 60px;
+  min-height: 100vh;
+}
+.phone-frame {
+  width: 390px;
+  height: 844px;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+  border-radius: 44px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+}
+.s4-scroll {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 83px;
+}
+.s4-scroll::-webkit-scrollbar { display: none; }
+
+/* Status Bar */
+.s4-status-bar {
+  position: sticky; top: 0; z-index: 20; background: #fff;
+  height: 60px; width: 390px;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 32px;
+}
+.status-bar__time { font-weight: 600; font-size: 17px; color: #000; }
+.status-bar__icons { display: flex; align-items: center; gap: 6px; }
+
+/* Nav Bar */
+.s4-nav {
+  position: sticky; top: 60px; z-index: 19; background: #fff;
+  height: 44px; width: 390px; display: flex; align-items: center;
+  justify-content: space-between; padding: 0 6px;
+}
+.s4-nav__left, .s4-nav__right { display: flex; align-items: center; height: 44px; }
+.s4-nav-icon {
+  width: 42px; height: 44px; display: flex; align-items: center;
+  justify-content: center; cursor: pointer; background: none; border: none;
+}
+.s4-nav-icon img { width: 22px; height: 22px; }
+
+/* Profile Header */
+.s4-profile-header { background: #fff; padding: 8px 16px 0; width: 390px; position: relative; }
+.s4-name-row { display: flex; align-items: center; gap: 4px; margin-bottom: 2px; }
+.s4-name { font-weight: 700; font-size: 32px; line-height: 1.2; color: #000; }
+.s4-name-arrow { width: 16px; height: 16px; flex-shrink: 0; }
+.s4-name-arrow svg { width: 100%; height: 100%; display: block; }
+.s4-username-row { display: flex; align-items: center; gap: 4px; margin-bottom: 18px; }
+.s4-username { font-weight: 600; font-size: 12px; line-height: 1.3; color: rgba(0,0,0,0.48); }
+.s4-badge { width: 10px; height: 10px; }
+.s4-badge img { width: 100%; height: 100%; }
+.s4-dot { font-weight: 600; font-size: 12px; color: rgba(0,0,0,0.48); }
+.s4-category { font-weight: 600; font-size: 12px; line-height: 1.3; color: rgba(0,0,0,0.48); }
+.s4-stats { display: flex; gap: 24px; align-items: center; width: 250px; }
+.s4-stat { display: flex; flex-direction: column; }
+.s4-stat__num { font-weight: 600; font-size: 15px; line-height: 1.3; color: #000; }
+.s4-stat__label { font-weight: 400; font-size: 12px; line-height: 1.3; color: rgba(0,0,0,0.48); }
+
+/* Avatar */
+.s4-avatar-area { position: absolute; right: 16px; top: 8px; width: 96px; height: 96px; }
+.s4-avatar { width: 96px; height: 96px; border-radius: 50%; position: relative; }
+.s4-avatar__photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+.s4-avatar__plus {
+  position: absolute; bottom: 0; right: 0; width: 24px; height: 24px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+}
+
+/* Bio */
+.s4-bio { background: #fff; padding: 0 16px; width: 390px; }
+.s4-bio__pronouns { font-weight: 400; font-size: 12px; line-height: 1.3; color: rgba(0,0,0,0.48); margin-bottom: 2px; }
+.s4-bio__text { font-weight: 400; font-size: 13px; line-height: 1.3; color: #000; margin-bottom: 2px; width: 358px; }
+.s4-bio__link { font-weight: 600; font-size: 13px; line-height: 1.3; color: #000; }
+
+/* Tab Bar */
+.s4-tab-bar { display: flex; width: 374px; margin: 0 auto; background: #fff; }
+.s4-tab-item {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 10px; position: relative; cursor: pointer; background: none; border: none;
+}
+.s4-tab-item.active::after {
+  content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 45px; height: 2px; background: #000; border-radius: 1px;
+}
+.s4-tab-item img { width: 22px; height: 22px; opacity: 0.35; }
+.s4-tab-item.active img { opacity: 1; }
+.s4-tab-item svg { width: 22px; height: 22px; opacity: 0.35; display: block; }
+.s4-tab-item.active svg { opacity: 1; }
+.s4-tab-divider { width: 390px; height: 0.5px; background: rgba(0,0,0,0.12); }
+
+/* Video Grid */
+.s4-video-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5px; width: 390px; background: #000; }
+.s4-video-cell { width: 100%; aspect-ratio: 129/173; position: relative; overflow: hidden; background: #1a1a1a; }
+.s4-video-cell img.s4-video-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+.s4-video-cell__overlay { position: absolute; bottom: 0; left: 0; right: 0; height: 52px; background: linear-gradient(transparent, rgba(0,0,0,0.4)); }
+.s4-video-cell__metric { position: absolute; bottom: 4px; left: 4px; display: flex; align-items: center; gap: 2px; }
+.s4-video-cell__metric img { width: 16px; height: 16px; }
+.s4-video-cell__metric span { font-weight: 500; font-size: 13px; line-height: 1.3; color: #f6f6f6; letter-spacing: 0.13px; }
+.s4-video-badge { position: absolute; top: 6px; left: 6px; background: #fe2c55; border-radius: 4px; padding: 1px 5px; font-weight: 500; font-size: 12px; line-height: 1.3; color: #fff; }
+.s4-video-draft-label { position: absolute; top: 6px; left: 6px; font-weight: 600; font-size: 13px; line-height: 1.3; color: #fff; }
+
+/* Bottom Tab Bar */
+.s4-bottom-bar { position: absolute; bottom: 0; left: 0; width: 390px; height: 83px; background: #fff; z-index: 18; }
+.s4-bottom-nav { display: flex; align-items: flex-start; width: 390px; gap: 2px; }
+.s4-bottom-cell { flex: 1; height: 49px; display: flex; flex-direction: column; align-items: center; padding: 2px 0 4px; cursor: pointer; background: none; border: none; }
+.s4-bottom-cell__icon { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; margin-bottom: -1px; }
+.s4-bottom-cell__icon img, .s4-bottom-cell__icon svg { width: 24px; height: 24px; display: block; }
+.s4-bottom-cell__label { font-weight: 500; font-size: 10px; line-height: 1.3; color: #000; text-align: center; letter-spacing: 0.23px; }
+.s4-bottom-create { flex: 1; display: flex; align-items: flex-start; justify-content: center; align-self: stretch; cursor: pointer; background: none; border: none; }
+.home-indicator { width: 134px; height: 5px; background: #000; border-radius: 100px; margin: 8px auto 0; }
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="s4-scroll">
+    <!-- Status Bar -->
+    <div class="s4-status-bar">
+      <span class="status-bar__time">8:00</span>
+      <div class="status-bar__icons">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><rect x="0" y="3" width="3" height="9" rx="1" fill="#000"/><rect x="5" y="2" width="3" height="10" rx="1" fill="#000"/><rect x="10" y="0" width="3" height="12" rx="1" fill="#000"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#000" opacity=".25"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 2.4C10.6 2.4 12.9 3.5 14.5 5.2L16 3.7C14 1.4 11.2 0 8 0S2 1.4 0 3.7L1.5 5.2C3.1 3.5 5.4 2.4 8 2.4z" fill="#000"/><path d="M8 6.8c1.5 0 2.9.6 3.9 1.6L13.5 6.8C12 5.3 10.1 4.4 8 4.4S4 5.3 2.5 6.8L4.1 8.4C5.1 7.4 6.5 6.8 8 6.8z" fill="#000"/><circle cx="8" cy="11" r="1.5" fill="#000"/></svg>
+        <svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="22" height="12" rx="2" stroke="#000" stroke-opacity=".35"/><rect x="2" y="2" width="18" height="9" rx="1" fill="#000"/><path d="M24 4.5v4a2.5 2.5 0 000-4z" fill="#000" opacity=".4"/></svg>
+      </div>
+    </div>
+
+    <!-- Nav Bar -->
+    <div class="s4-nav">
+      <div class="s4-nav__left">
+        <button class="s4-nav-icon"><img src="assets/pencil.svg" alt="Edit" style="width:20px;height:20px;"></button>
+      </div>
+      <div class="s4-nav__right">
+        <button class="s4-nav-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.1377 3.33657C19.5223 3.63521 21.2425 6.20718 21.2432 9.11879C21.2433 10.5328 21.0741 11.3982 20.7354 12.3248C20.5759 12.7608 20.3777 13.2127 20.165 13.7116C19.9487 14.219 19.7023 14.8094 19.4238 15.5641C19.2835 15.9444 19.1524 16.3148 19.0244 16.6774C18.8973 17.0375 18.7722 17.3926 18.6465 17.7291C18.3977 18.3951 18.1291 19.0403 17.7988 19.5856C17.4665 20.1342 17.0364 20.6411 16.4365 20.9635C15.8209 21.2943 15.1237 21.3783 14.3594 21.2516C13.3423 21.0829 12.6351 20.5382 12.252 19.7301C11.9036 18.9951 11.8641 18.1271 11.9141 17.3356C11.9651 16.5283 12.1211 15.6636 12.2646 14.8815C12.4134 14.0714 12.5462 13.3591 12.5889 12.7614C12.6786 11.5044 12.6274 10.7834 12.5781 10.1471C12.5264 9.47934 12.4715 8.8504 12.5938 7.8727C12.7273 6.80525 13.2469 5.65039 13.9883 4.77993C14.7188 3.92238 15.8227 3.17217 17.1377 3.33657ZM13.9893 15.6413C13.8748 16.2826 13.7784 16.8927 13.7432 17.4508C13.6992 18.1478 13.7621 18.6365 13.9082 18.945C14.0197 19.1801 14.2011 19.367 14.6592 19.443C15.1044 19.5168 15.3759 19.4516 15.5684 19.3483C15.7766 19.2364 15.9948 19.0244 16.2305 18.6354C16.4681 18.2431 16.6883 17.7311 16.9287 17.0875C17.0177 16.8493 17.105 16.5985 17.1982 16.3356L13.9893 15.6413ZM5.40039 1.27407C6.71536 1.10967 7.81928 1.85988 8.5498 2.71743C9.29121 3.58789 9.81077 4.74275 9.94434 5.8102C10.0666 6.7879 10.0116 7.41684 9.95996 8.08462C9.91071 8.72094 9.85949 9.44185 9.94922 10.6989C9.99192 11.2966 10.1247 12.0089 10.2734 12.819C10.417 13.6011 10.573 14.4658 10.624 15.2731C10.674 16.0646 10.6345 16.9326 10.2861 17.6676C9.90295 18.4757 9.19578 19.0204 8.17871 19.1891C7.41435 19.3158 6.71721 19.2318 6.10156 18.901C5.50169 18.5786 5.07157 18.0717 4.73926 17.5231C4.40901 16.9778 4.14037 16.3326 3.8916 15.6666C3.76589 15.3301 3.64078 14.975 3.51367 14.6149C3.38572 14.2523 3.25459 13.8819 3.11426 13.5016C2.83575 12.7469 2.58936 12.1565 2.37305 11.6491C2.16036 11.1502 1.96214 10.6983 1.80273 10.2623C1.46397 9.33571 1.29478 8.4703 1.29492 7.05629C1.29554 4.14468 3.01578 1.57271 5.40039 1.27407ZM5.12598 13.6813C5.16479 13.791 5.20474 13.8984 5.24219 14.0045C5.37028 14.3675 5.4905 14.7068 5.60938 15.025C5.84979 15.6686 6.07003 16.1806 6.30762 16.5729C6.54326 16.9619 6.76152 17.1739 6.96973 17.2858C7.16221 17.3891 7.43371 17.4543 7.87891 17.3805C8.33702 17.3045 8.51835 17.1176 8.62988 16.8825C8.77596 16.574 8.8389 16.0853 8.79492 15.3883C8.75187 14.7072 8.61728 13.9484 8.4707 13.15C8.45942 13.0886 8.44893 13.0266 8.4375 12.9645L5.12598 13.6813ZM16.9102 5.1559C16.4656 5.10044 15.9181 5.34121 15.3838 5.9684C14.8605 6.58279 14.4997 7.40814 14.4131 8.10024C14.3154 8.88191 14.3548 9.3538 14.4053 10.0055C14.4582 10.689 14.5167 11.5097 14.418 12.8922C14.3936 13.2334 14.344 13.5983 14.2852 13.9694L17.7793 14.7262C18.042 14.027 18.2763 13.4672 18.4785 12.9928C18.7036 12.4649 18.8745 12.073 19.0127 11.695C19.2691 10.9936 19.4093 10.3451 19.4092 9.11977C19.4088 6.75244 18.0447 5.29824 16.9102 5.1559ZM5.62793 3.0934C4.49335 3.23574 3.12931 4.68994 3.12891 7.05727C3.12882 8.28264 3.26901 8.93114 3.52539 9.63247C3.6636 10.0105 3.83453 10.4024 4.05957 10.9303C4.20152 11.2633 4.35787 11.6391 4.53027 12.0748L8.16406 11.2877C8.14555 11.1317 8.13073 10.9783 8.12012 10.8297C8.02142 9.44718 8.07991 8.62654 8.13281 7.94301C8.18325 7.2913 8.22272 6.81941 8.125 6.03774C8.03837 5.34564 7.67762 4.52029 7.1543 3.9059C6.62 3.27871 6.07252 3.03794 5.62793 3.0934Z" fill="black"/></svg></button>
+        <button class="s4-nav-icon" aria-label="Add Friend"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.75 16.0417H21.0833M17.4167 12.375L17.4167 19.7083" stroke="black" stroke-width="1.83333" stroke-linecap="round"/><path d="M10.3125 11.4577C11.705 11.4577 12.9211 11.551 13.9717 11.7546C13.41 12.2065 12.9376 12.7655 12.5889 13.402C11.9284 13.3305 11.1742 13.2917 10.3125 13.2917C7.14147 13.2917 5.42508 13.8071 4.48633 14.611C3.63976 15.3363 3.24914 16.4567 3.21191 18.2682C3.24299 18.2826 3.27732 18.3018 3.31836 18.318C3.66162 18.4539 4.20955 18.5857 4.93848 18.6979C6.37981 18.9198 8.33442 19.0348 10.3125 19.0348C11.1459 19.0348 11.9751 19.0125 12.7637 18.9723C13.2 19.6636 13.7854 20.2504 14.4756 20.6881C13.1967 20.8074 11.7486 20.8678 10.3125 20.8678C8.28091 20.8678 6.22537 20.7515 4.65918 20.5104C3.8844 20.3911 3.17756 20.2335 2.64355 20.0221C2.38031 19.9179 2.10193 19.7782 1.87402 19.5817C1.64342 19.3829 1.375 19.043 1.375 18.5622C1.37504 16.4042 1.78357 14.5123 3.29395 13.2184C4.75729 11.9652 7.05129 11.4577 10.3125 11.4577ZM10.3125 0.916664C12.9704 0.916664 15.125 3.07129 15.125 5.72916C15.125 8.38703 12.9704 10.5417 10.3125 10.5417C7.65463 10.5417 5.5 8.38703 5.5 5.72916C5.5 3.07129 7.65463 0.916664 10.3125 0.916664ZM10.3125 2.74967C8.66715 2.74967 7.33301 4.08382 7.33301 5.72916C7.33301 7.37451 8.66715 8.70866 10.3125 8.70866C11.9578 8.70866 13.292 7.37451 13.292 5.72916C13.292 4.08382 11.9578 2.74967 10.3125 2.74967Z" fill="black"/></svg></button>
+        <button class="s4-nav-icon" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18.792 16.7295C19.2981 16.7295 19.7088 17.1394 19.709 17.6455C19.709 18.1518 19.2983 18.5625 18.792 18.5625H3.20898C2.70272 18.5625 2.29199 18.1518 2.29199 17.6455C2.29217 17.1394 2.70283 16.7295 3.20898 16.7295H18.792ZM18.792 10.083C19.2983 10.083 19.709 10.4937 19.709 11C19.709 11.5063 19.2983 11.917 18.792 11.917H3.20898C2.70272 11.917 2.29199 11.5063 2.29199 11C2.29199 10.4937 2.70272 10.083 3.20898 10.083H18.792ZM18.792 3.4375C19.2983 3.4375 19.709 3.84823 19.709 4.35449C19.7088 4.8606 19.2981 5.27051 18.792 5.27051H3.20898C2.70283 5.27051 2.29217 4.8606 2.29199 4.35449C2.29199 3.84823 2.70272 3.4375 3.20898 3.4375H18.792Z" fill="black"/></svg></button>
+      </div>
+    </div>
+
+    <!-- Profile Header -->
+    <div class="s4-profile-header">
+      <div class="s4-name-row">
+        <span class="s4-name">Coldplay</span>
+        <div class="s4-name-arrow"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M8.5062 11.7428C8.24014 12.0532 7.75992 12.0532 7.49386 11.7428L2.94334 6.43386C2.57267 6.00141 2.87994 5.33333 3.44951 5.33333L12.5505 5.33333C13.1201 5.33333 13.4274 6.00141 13.0567 6.43386L8.5062 11.7428Z" fill="black"/></svg></div>
+      </div>
+      <div class="s4-username-row">
+        <span class="s4-username">@coldplay</span>
+        <div class="s4-badge"><img src="assets/verified.png" alt="" style="width:16px;height:16px;"></div>
+        <span class="s4-dot">·</span>
+        <span class="s4-category">Artist</span>
+      </div>
+      <div class="s4-stats">
+        <div class="s4-stat"><span class="s4-stat__num">36</span><span class="s4-stat__label">Following</span></div>
+        <div class="s4-stat"><span class="s4-stat__num">8.1M</span><span class="s4-stat__label">Followers</span></div>
+        <div class="s4-stat"><span class="s4-stat__num">88.3M</span><span class="s4-stat__label">Likes</span></div>
+      </div>
+      <div class="s4-avatar-area">
+        <div class="s4-avatar">
+          <img class="s4-avatar__photo" src="assets/coldplay-avatar.png" alt="Avatar">
+          <div class="s4-avatar__plus"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="12" fill="#20D5EC"/><path d="M11.023 18.1955C11.13 18.25 11.27 18.25 11.55 18.25H12.45C12.73 18.25 12.87 18.25 12.977 18.1955C13.0711 18.1476 13.1476 18.0711 13.1955 17.977C13.25 17.87 13.25 17.73 13.25 17.45V13.25H17.45C17.73 13.25 17.87 13.25 17.977 13.1955C18.0711 13.1476 18.1476 13.0711 18.1955 12.977C18.25 12.87 18.25 12.73 18.25 12.45V11.55C18.25 11.27 18.25 11.13 18.1955 11.023C18.1476 10.9289 18.0711 10.8524 17.977 10.8045C17.87 10.75 17.73 10.75 17.45 10.75H13.25V6.55C13.25 6.26997 13.25 6.12996 13.1955 6.023C13.1476 5.92892 13.0711 5.85243 12.977 5.8045C12.87 5.75 12.73 5.75 12.45 5.75H11.55C11.27 5.75 11.13 5.75 11.023 5.8045C10.9289 5.85243 10.8524 5.92892 10.8045 6.023C10.75 6.12996 10.75 6.26997 10.75 6.55V10.75H6.55C6.26997 10.75 6.12996 10.75 6.023 10.8045C5.92892 10.8524 5.85243 10.9289 5.8045 11.023C5.75 11.13 5.75 11.27 5.75 11.55V12.45C5.75 12.73 5.75 12.87 5.8045 12.977C5.85243 13.0711 5.92892 13.1476 6.023 13.1955C6.12996 13.25 6.26997 13.25 6.55 13.25H10.75V17.45C10.75 17.73 10.75 17.87 10.8045 17.977C10.8524 18.0711 10.9289 18.1476 11.023 18.1955Z" fill="white"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bio -->
+    <div class="s4-bio">
+      <p class="s4-bio__pronouns">He/him/his</p>
+      <p class="s4-bio__text">Tik Official Coldplay Tok. The new album, Moon Music, out now. Your Japanese bestie🇯🇵🫶#comedy</p>
+      <p class="s4-bio__link">lemon8-app.com/bimbingan and 1 more</p>
+    </div>
+
+    <!-- Content Tab Bar -->
+    <div style="background:#fff;width:390px;overflow:hidden;">
+      <div class="s4-tab-bar">
+        <button class="s4-tab-item active"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><mask id="tabGridMask" maskUnits="userSpaceOnUse" x="2.92188" y="1.58875" width="16" height="19" fill="black"><rect fill="white" x="2.92188" y="1.58875" width="16" height="19"/><path d="M5.69271 3.03145C5.69271 2.78695 5.4945 2.58875 5.25 2.58875H4.36458C4.12008 2.58875 3.92188 2.78695 3.92188 3.03145V9.22937C3.92188 9.47387 4.12008 9.67208 4.36458 9.67208H5.25C5.4945 9.67208 5.69271 9.47387 5.69271 9.22937V3.03145Z"/><path d="M5.69271 12.771C5.69271 12.5265 5.4945 12.3283 5.25 12.3283H4.36458C4.12008 12.3283 3.92188 12.5265 3.92188 12.771V18.969C3.92188 19.2135 4.12008 19.4117 4.36458 19.4117H5.25C5.4945 19.4117 5.69271 19.2135 5.69271 18.969V12.771Z"/><path d="M10.1198 3.03145C10.1198 2.78695 10.318 2.58875 10.5625 2.58875H11.4479C11.6924 2.58875 11.8906 2.78695 11.8906 3.03145V9.22937C11.8906 9.47387 11.6924 9.67208 11.4479 9.67208H10.5625C10.318 9.67208 10.1198 9.47387 10.1198 9.22937V3.03145Z"/><path d="M11.8906 12.771C11.8906 12.5265 11.6924 12.3283 11.4479 12.3283H10.5625C10.318 12.3283 10.1198 12.5265 10.1198 12.771V18.969C10.1198 19.2135 10.318 19.4117 10.5625 19.4117H11.4479C11.6924 19.4117 11.8906 19.2135 11.8906 18.969V12.771Z"/><path d="M16.3177 3.03145C16.3177 2.78695 16.5159 2.58875 16.7604 2.58875H17.6458C17.8903 2.58875 18.0885 2.78695 18.0885 3.03145V9.22937C18.0885 9.47387 17.8903 9.67208 17.6458 9.67208H16.7604C16.5159 9.67208 16.3177 9.47387 16.3177 9.22937V3.03145Z"/><path d="M18.0885 12.771C18.0885 12.5265 17.8903 12.3283 17.6458 12.3283H16.7604C16.5159 12.3283 16.3177 12.5265 16.3177 12.771V18.969C16.3177 19.2135 16.5159 19.4117 16.7604 19.4117H17.6458C17.8903 19.4117 18.0885 19.2135 18.0885 18.969V12.771Z"/></mask><path d="M5.69271 3.03145C5.69271 2.78695 5.4945 2.58875 5.25 2.58875H4.36458C4.12008 2.58875 3.92188 2.78695 3.92188 3.03145V9.22937C3.92188 9.47387 4.12008 9.67208 4.36458 9.67208H5.25C5.4945 9.67208 5.69271 9.47387 5.69271 9.22937V3.03145Z" fill="black"/><path d="M5.69271 12.771C5.69271 12.5265 5.4945 12.3283 5.25 12.3283H4.36458C4.12008 12.3283 3.92188 12.5265 3.92188 12.771V18.969C3.92188 19.2135 4.12008 19.4117 4.36458 19.4117H5.25C5.4945 19.4117 5.69271 19.2135 5.69271 18.969V12.771Z" fill="black"/><path d="M10.1198 3.03145C10.1198 2.78695 10.318 2.58875 10.5625 2.58875H11.4479C11.6924 2.58875 11.8906 2.78695 11.8906 3.03145V9.22937C11.8906 9.47387 11.6924 9.67208 11.4479 9.67208H10.5625C10.318 9.67208 10.1198 9.47387 10.1198 9.22937V3.03145Z" fill="black"/><path d="M11.8906 12.771C11.8906 12.5265 11.6924 12.3283 11.4479 12.3283H10.5625C10.318 12.3283 10.1198 12.5265 10.1198 12.771V18.969C10.1198 19.2135 10.318 19.4117 10.5625 19.4117H11.4479C11.6924 19.4117 11.8906 19.2135 11.8906 18.969V12.771Z" fill="black"/><path d="M16.3177 3.03145C16.3177 2.78695 16.5159 2.58875 16.7604 2.58875H17.6458C17.8903 2.58875 18.0885 2.78695 18.0885 3.03145V9.22937C18.0885 9.47387 17.8903 9.67208 17.6458 9.67208H16.7604C16.5159 9.67208 16.3177 9.47387 16.3177 9.22937V3.03145Z" fill="black"/><path d="M18.0885 12.771C18.0885 12.5265 17.8903 12.3283 17.6458 12.3283H16.7604C16.5159 12.3283 16.3177 12.5265 16.3177 12.771V18.969C16.3177 19.2135 16.5159 19.4117 16.7604 19.4117H17.6458C17.8903 19.4117 18.0885 19.2135 18.0885 18.969V12.771Z" fill="black"/></svg></button>
+        <button class="s4-tab-item"><img src="assets/repost.svg" alt="Repost" style="width:18px;height:18px;"></button>
+        <button class="s4-tab-item"><img src="assets/bookmark.svg" alt="Bookmark" style="width:18px;height:18px;"></button>
+        <button class="s4-tab-item"><img src="assets/like.svg" alt="Like" style="width:18px;height:18px;"></button>
+      </div>
+      <div class="s4-tab-divider"></div>
+    </div>
+
+    <!-- Video Grid -->
+    <div class="s4-video-grid">
+      <div class="s4-video-cell"><img class="s4-video-cover" src="assets/cover0.jpg" alt=""><div class="s4-video-cell__overlay"></div><div class="s4-video-draft-label">Drafts · 2</div><div class="s4-video-cell__metric"><img src="assets/draft.svg" alt="" style="width:12px;height:12px;"><span>84.6MB</span></div></div>
+      <div class="s4-video-cell"><img class="s4-video-cover" src="assets/cover1.png" alt=""><div class="s4-video-cell__overlay"></div><div class="s4-video-badge">Pinned</div><div class="s4-video-cell__metric"><img src="assets/play-small.svg" alt="" style="width:12px;height:12px;"><span>16.5K</span></div></div>
+      <div class="s4-video-cell"><img class="s4-video-cover" src="assets/cover2.png" alt=""><div class="s4-video-cell__overlay"></div><div class="s4-video-badge">Pinned</div><div class="s4-video-cell__metric"><img src="assets/play-small.svg" alt="" style="width:12px;height:12px;"><span>9,126</span></div></div>
+      <div class="s4-video-cell"><img class="s4-video-cover" src="assets/cover3.png" alt=""><div class="s4-video-cell__overlay"></div></div>
+      <div class="s4-video-cell"><img class="s4-video-cover" src="assets/cover4.png" alt=""><div class="s4-video-cell__overlay"></div><div class="s4-video-cell__metric"><img src="assets/play-small.svg" alt="" style="width:12px;height:12px;"><span>712</span></div></div>
+      <div class="s4-video-cell"><img class="s4-video-cover" src="assets/cover5.png" alt=""><div class="s4-video-cell__overlay"></div><div class="s4-video-cell__metric"><img src="assets/play-small.svg" alt="" style="width:12px;height:12px;"><span>10.1K</span></div></div>
+      <div class="s4-video-cell"><img class="s4-video-cover" src="assets/cover6.jpg" alt=""><div class="s4-video-cell__overlay"></div></div>
+      <div class="s4-video-cell"><img class="s4-video-cover" src="assets/cover7.jpg" alt=""><div class="s4-video-cell__overlay"></div><div class="s4-video-cell__metric"><img src="assets/play-small.svg" alt="" style="width:12px;height:12px;"><span>5,952</span></div></div>
+      <div class="s4-video-cell"><img class="s4-video-cover" src="assets/cover8.png" alt=""><div class="s4-video-cell__overlay"></div><div class="s4-video-cell__metric"><img src="assets/play-small.svg" alt="" style="width:12px;height:12px;"><span>5,504</span></div></div>
+    </div>
+
+    <!-- Bottom Tab Bar -->
+    <div class="s4-bottom-bar">
+      <div class="s4-bottom-nav">
+        <button class="s4-bottom-cell">
+          <div class="s4-bottom-cell__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.5605 2.21094C11.8469 2.12322 12.1531 2.12322 12.4395 2.21094C12.5455 2.24345 12.6897 2.31404 12.9482 2.5166C13.2165 2.72679 13.5415 3.02452 14.0303 3.47363L19.5039 8.50293C20.3036 9.23777 20.5717 9.49429 20.7607 9.7832C20.9423 10.0608 21.0767 10.367 21.1582 10.6885C21.243 11.023 21.25 11.3939 21.25 12.4795V16.3496C21.25 17.486 21.2496 18.2787 21.1992 18.8955C21.1498 19.5007 21.057 19.8489 20.9229 20.1123C20.6353 20.6765 20.1765 21.1353 19.6123 21.4229C19.3489 21.557 19.0007 21.6498 18.3955 21.6992C17.7787 21.7496 16.986 21.75 15.8496 21.75H8.15039C7.01396 21.75 6.22129 21.7496 5.60449 21.6992C4.99932 21.6498 4.65105 21.557 4.3877 21.4229C3.82347 21.1353 3.36472 20.6765 3.07715 20.1123C2.94296 19.8489 2.85023 19.5007 2.80078 18.8955C2.75041 18.2787 2.75 17.486 2.75 16.3496V12.4795C2.75 11.3939 2.75705 11.023 2.8418 10.6885C2.92331 10.367 3.05771 10.0608 3.23926 9.7832C3.42828 9.49429 3.69639 9.23777 4.49609 8.50293L9.96973 3.47363C10.4585 3.02452 10.7835 2.72679 11.0518 2.5166C11.3103 2.31404 11.4545 2.24345 11.5605 2.21094Z" stroke="black" stroke-width="2"/><path d="M12 12.5L12 17.5" stroke="black" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <span class="s4-bottom-cell__label">Home</span>
+        </button>
+        <button class="s4-bottom-cell">
+          <div class="s4-bottom-cell__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#cf)"><path d="M8.58008 12.5811C11.6383 12.5811 13.8356 13.0867 15.2441 14.3711C16.6848 15.6851 17.0605 17.5889 17.0605 19.7256C17.0604 20.2134 16.8045 20.5691 16.5693 20.7852C16.3406 20.9952 16.0623 21.1422 15.8066 21.25C15.2891 21.4681 14.613 21.6277 13.8848 21.7471C12.4099 21.9888 10.4812 22.1045 8.58008 22.1045C6.67893 22.1045 4.75024 21.9888 3.27539 21.7471C2.54729 21.6277 1.87198 21.4681 1.35449 21.25C1.09878 21.1422 0.820703 20.9952 0.591797 20.7852C0.35655 20.5691 0.0997145 20.2136 0.0996094 19.7256C0.0996651 17.5889 0.475341 15.6851 1.91602 14.3711C3.32451 13.0867 5.5218 12.5811 8.58008 12.5811ZM8.58008 14.5811C5.63911 14.5811 4.09553 15.0902 3.26367 15.8486C2.50998 16.5361 2.14216 17.615 2.10254 19.3936C2.11168 19.3976 2.12079 19.403 2.13086 19.4072C2.43145 19.5339 2.92448 19.6629 3.59863 19.7734C4.92894 19.9915 6.74106 20.1045 8.58008 20.1045C10.4191 20.1045 12.2312 19.9915 13.5615 19.7734C14.2356 19.6629 14.7287 19.5339 15.0293 19.4072C15.0389 19.4031 15.0479 19.3974 15.0566 19.3936C15.017 17.615 14.6502 16.5361 13.8965 15.8486C13.0646 15.0902 11.521 14.5811 8.58008 14.5811ZM8.58008 2.20312C11.1375 2.20336 13.2117 4.27653 13.2119 6.83398L13.2061 7.07324C13.0818 9.51994 11.0576 11.4656 8.58008 11.4658L8.3418 11.46C5.89494 11.3357 3.94922 9.31173 3.94922 6.83398C3.94947 4.27654 6.02264 2.20338 8.58008 2.20312ZM8.58008 4.20312C7.12721 4.20338 5.94947 5.38111 5.94922 6.83398C5.94922 8.28707 7.12705 9.46557 8.58008 9.46582C10.0331 9.46558 11.2119 8.28708 11.2119 6.83398C11.2117 5.3811 10.033 4.20336 8.58008 4.20312Z" fill="black"/><path d="M17.9795 13.3501C20.0513 13.3501 21.6347 13.7289 22.6484 14.8394C23.6431 15.9291 23.8799 17.5053 23.8799 19.3091C23.8795 19.852 23.5646 20.2347 23.2686 20.4634C22.9788 20.687 22.6173 20.8398 22.2617 20.9507C21.5407 21.1754 20.5864 21.3057 19.5508 21.3638C19.0548 21.3914 18.6297 21.012 18.6016 20.5161C18.5738 20.0199 18.954 19.5948 19.4502 19.5669C20.4254 19.5122 21.2111 19.3936 21.7266 19.2329C21.8891 19.1822 22.0008 19.1322 22.0742 19.0942C22.0537 17.4789 21.7999 16.5809 21.3184 16.0532C20.8346 15.5234 19.918 15.1509 17.9795 15.1509C17.4827 15.1507 17.0794 14.7472 17.0791 14.2505C17.0791 13.7535 17.4825 13.3502 17.9795 13.3501ZM18.0342 4.5874C20.1051 4.58753 21.7842 6.26642 21.7842 8.3374C21.7842 10.4084 20.1051 12.0873 18.0342 12.0874C15.9631 12.0874 14.2842 10.4084 14.2842 8.3374C14.2842 6.26633 15.9631 4.5874 18.0342 4.5874ZM18.0342 6.38721C16.9572 6.38721 16.084 7.26045 16.084 8.3374C16.084 9.41433 16.9572 10.2876 18.0342 10.2876C19.111 10.2875 19.9843 9.41425 19.9844 8.3374C19.9844 7.26053 19.111 6.38734 18.0342 6.38721Z" fill="black"/></g><defs><clipPath id="cf"><rect width="24" height="24" fill="white"/></clipPath></defs></svg></div>
+          <span class="s4-bottom-cell__label">Friends</span>
+        </button>
+        <button class="s4-bottom-create" aria-label="Create">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M46.8487 27.577C47.0504 24.8611 47.0504 23.1341 46.8487 20.4182C45.9707 8.60136 32.3588 9.77504 24 9.77503V38.2201C32.3588 38.2201 45.9707 39.3938 46.8487 27.577Z" fill="#FA2D6C"/><path d="M1.15134 27.577C0.949553 24.8611 0.949553 23.1341 1.15134 20.4182C2.0293 8.60136 15.6412 9.77504 24 9.77503V38.2201C15.6412 38.2201 2.0293 39.3938 1.15134 27.577Z" fill="#20D5EC"/><path d="M5.45857 18.1785C5.88916 12.2475 10.9503 10.2831 15.9707 9.90886C21.316 9.51036 26.6836 9.51036 32.0289 9.90886C37.0493 10.2831 42.1105 12.2475 42.541 18.1785C42.8465 22.3857 42.8465 25.6095 42.541 29.8167C42.1105 35.7477 37.0493 37.7121 32.029 38.0863C26.6836 38.4848 21.316 38.4848 15.9707 38.0863C10.9503 37.7121 5.88916 35.7477 5.45857 29.8167C5.15313 25.6095 5.15313 22.3857 5.45857 18.1785Z" fill="black"/><path d="M24 18V30" stroke="white" stroke-width="3" stroke-linecap="round"/><path d="M18 24L30 24" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>
+        </button>
+        <button class="s4-bottom-cell">
+          <div class="s4-bottom-cell__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><mask id="im" fill="white"><path d="M14 2C16.326 2 17.4892 1.99971 18.4336 2.29395C20.473 2.92945 22.0705 4.52699 22.7061 6.56641C23.0003 7.51085 23 8.67403 23 11C23 13.326 23.0003 14.4892 22.7061 15.4336C22.0705 17.473 20.473 19.0705 18.4336 19.7061C17.4892 20.0003 16.326 20 14 20H12.7246L7.64063 23.4434C6.97663 23.893 6.08022 23.4171 6.08008 22.6152V19.8291C5.89942 19.7944 5.72923 19.7568 5.56641 19.7061C3.52699 19.0705 1.92945 17.473 1.29395 15.4336C0.999714 14.4892 1 13.326 1 11C1 8.67403 0.999714 7.51085 1.29395 6.56641C1.92945 4.52699 3.52699 2.92945 5.56641 2.29395C6.51085 1.99971 7.67403 2 10 2H14Z"/></mask><path d="M14 2V4C16.4758 4 17.2582 4.02256 17.8387 4.20343L19.0285 0.384465C17.7201-0.0231335 16.1761 0 14 0V2ZM17.8386 4.20339C19.2505 4.64335 20.3566 5.74951 20.7966 7.16141L24.6155 5.9714C23.7844 3.30447 21.6955 1.21555 19.0286 0.384503L17.8386 4.20339ZM20.7966 7.16129C20.9774 7.74184 21 8.5242 21 11H25C25 8.82386 25.0231 7.27985 24.6155 5.97153L20.7966 7.16129ZM21 11C21 13.4758 20.9774 14.2582 20.7966 14.8387L24.6155 16.0285C25.0231 14.7201 25 13.1761 25 11H21ZM20.7966 14.8386C20.3566 16.2505 19.2505 17.3566 17.8386 17.7966L19.0286 21.6155C21.6955 20.7844 23.7844 18.6955 24.6155 16.0286L20.7966 14.8386ZM17.8387 17.7966C17.2582 17.9774 16.4758 18 14 18V22C16.1761 22 17.7201 22.0231 19.0285 21.6155L17.8387 17.7966ZM14 18H12.7246V22H14V18ZM11.6031 18.3441L6.51907 21.7874L8.76218 25.0993L13.8462 21.6559L11.6031 18.3441ZM6.51915 21.7874C7.18443 21.3368 8.07993 21.8145 8.08008 22.6149L4.08008 22.6156C4.08051 25.0197 6.76884 26.4492 8.7621 25.0993L6.51915 21.7874ZM8.08008 22.6152V19.8291H4.08008V22.6152H8.08008ZM6.45779 17.8651C6.30486 17.8357 6.21909 17.8146 6.16129 17.7966L4.97153 21.6155C5.23936 21.699 5.49399 21.753 5.70237 21.7931L6.45779 17.8651ZM6.16141 17.7966C4.74951 17.3566 3.64335 16.2505 3.20339 14.8386L-0.615497 16.0286C0.215553 18.6955 2.30447 20.7844 4.9714 21.6155L6.16141 17.7966ZM3.20343 14.8387C3.02256 14.2582 3 13.4758 3 11H-1C-1 13.1761-1.02313 14.7201-0.615535 16.0285L3.20343 14.8387ZM3 11C3 8.5242 3.02256 7.74184 3.20343 7.16129L-0.615535 5.97153C-1.02313 7.27985-1 8.82386-1 11H3ZM3.20339 7.16141C3.64335 5.74951 4.74951 4.64335 6.16141 4.20339L4.9714 0.384504C2.30447 1.21555 0.215553 3.30447-0.615496 5.9714L3.20339 7.16141ZM6.16129 4.20343C6.74184 4.02256 7.5242 4 10 4V0C7.82386 0 6.27985-0.0231333 4.97153 0.384465L6.16129 4.20343ZM10 4H14V0H10V4Z" fill="black" mask="url(#im)"/></svg></div>
+          <span class="s4-bottom-cell__label">Inbox</span>
+        </button>
+        <button class="s4-bottom-cell">
+          <div class="s4-bottom-cell__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 13C15.5336 13 17.8787 13.5549 19.332 14.7998C20.811 16.0668 21.25 17.9426 21.25 20.25C21.25 20.5754 21.0698 20.8207 20.8799 20.9844C20.6915 21.1468 20.4448 21.2737 20.1816 21.3779C19.6511 21.5879 18.9244 21.7527 18.0918 21.8809C16.4171 22.1387 14.2021 22.2656 12 22.2656C9.79794 22.2656 7.58288 22.1387 5.9082 21.8809C5.07563 21.7527 4.34885 21.5879 3.81836 21.3779C3.5552 21.2737 3.30854 21.1468 3.12012 20.9844C2.93025 20.8207 2.75 20.5754 2.75 20.25C2.75 17.9426 3.18897 16.0668 4.66797 14.7998C6.12129 13.5549 8.46641 13 12 13Z" fill="black"/><path d="M12 1.75C14.6234 1.75 16.75 3.87665 16.75 6.5C16.75 9.12335 14.6234 11.25 12 11.25C9.37665 11.25 7.25 9.12335 7.25 6.5C7.25 3.87665 9.37665 1.75 12 1.75Z" fill="black"/></svg></div>
+          <span class="s4-bottom-cell__label">Profile</span>
+        </button>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
